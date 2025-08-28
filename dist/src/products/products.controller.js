@@ -1,0 +1,139 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+var __param = (this && this.__param) || function (paramIndex, decorator) {
+    return function (target, key) { decorator(target, key, paramIndex); }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.UserProductsController = exports.ProductsController = void 0;
+const common_1 = require("@nestjs/common");
+const jwt_auth_guard_1 = require("../auth/guards/jwt-auth.guard");
+const change_status_dto_1 = require("./dto/change-status.dto");
+const create_product_dto_1 = require("./dto/create-product.dto");
+const update_product_dto_1 = require("./dto/update-product.dto");
+const products_service_1 = require("./products.service");
+let ProductsController = class ProductsController {
+    productsService;
+    constructor(productsService) {
+        this.productsService = productsService;
+    }
+    async create(request, data) {
+        const userId = request.user.id;
+        return this.productsService.create(userId, data);
+    }
+    async update(request, id, data) {
+        const userId = request.user.id;
+        return this.productsService.update(userId, id, data);
+    }
+    async findAll(status, search, page, limit) {
+        return this.productsService.findAll({
+            status,
+            search,
+            page: page ? parseInt(page) : undefined,
+            limit: limit ? parseInt(limit) : undefined,
+        });
+    }
+    async findById(id) {
+        return this.productsService.findById(id);
+    }
+    async changeStatus(request, id, data) {
+        const userId = request.user.id;
+        return this.productsService.changeStatus(userId, id, data);
+    }
+    async registerView(request, id) {
+        const viewerId = request.user.id;
+        await this.productsService.registerView(id, viewerId);
+    }
+};
+exports.ProductsController = ProductsController;
+__decorate([
+    (0, common_1.Post)(),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, create_product_dto_1.CreateProductDto]),
+    __metadata("design:returntype", Promise)
+], ProductsController.prototype, "create", null);
+__decorate([
+    (0, common_1.Put)(':id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)('id')),
+    __param(2, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String, update_product_dto_1.UpdateProductDto]),
+    __metadata("design:returntype", Promise)
+], ProductsController.prototype, "update", null);
+__decorate([
+    (0, common_1.Get)(),
+    __param(0, (0, common_1.Query)('status')),
+    __param(1, (0, common_1.Query)('search')),
+    __param(2, (0, common_1.Query)('page')),
+    __param(3, (0, common_1.Query)('limit')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String, String, String]),
+    __metadata("design:returntype", Promise)
+], ProductsController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)(':id'),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], ProductsController.prototype, "findById", null);
+__decorate([
+    (0, common_1.Patch)(':id/status'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)('id')),
+    __param(2, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String, change_status_dto_1.ChangeStatusDto]),
+    __metadata("design:returntype", Promise)
+], ProductsController.prototype, "changeStatus", null);
+__decorate([
+    (0, common_1.Post)(':id/views'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.HttpCode)(common_1.HttpStatus.NO_CONTENT),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String]),
+    __metadata("design:returntype", Promise)
+], ProductsController.prototype, "registerView", null);
+exports.ProductsController = ProductsController = __decorate([
+    (0, common_1.Controller)('products'),
+    __metadata("design:paramtypes", [products_service_1.ProductsService])
+], ProductsController);
+let UserProductsController = class UserProductsController {
+    productsService;
+    constructor(productsService) {
+        this.productsService = productsService;
+    }
+    async findByUserId(userId, status, search) {
+        return this.productsService.findByUserId(userId, { status, search });
+    }
+};
+exports.UserProductsController = UserProductsController;
+__decorate([
+    (0, common_1.Get)(),
+    __param(0, (0, common_1.Param)('userId')),
+    __param(1, (0, common_1.Query)('status')),
+    __param(2, (0, common_1.Query)('search')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String, String]),
+    __metadata("design:returntype", Promise)
+], UserProductsController.prototype, "findByUserId", null);
+exports.UserProductsController = UserProductsController = __decorate([
+    (0, common_1.Controller)('users/:userId/products'),
+    __metadata("design:paramtypes", [products_service_1.ProductsService])
+], UserProductsController);
+//# sourceMappingURL=products.controller.js.map

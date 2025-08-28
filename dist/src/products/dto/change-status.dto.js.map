@@ -1,0 +1,1 @@
+{"version":3,"file":"change-status.dto.js","sourceRoot":"","sources":["../../../../src/products/dto/change-status.dto.ts"],"names":[],"mappings":";;;AAAA,2CAA0C;AAC1C,6BAAwB;AAExB,MAAM,kBAAkB,GAAG,OAAC,CAAC,MAAM,CAAC;IAClC,MAAM,EAAE,OAAC,CAAC,IAAI,CAAC,CAAC,WAAW,EAAE,MAAM,EAAE,WAAW,CAAC,CAAC;CACnD,CAAC,CAAC;AAEH,MAAa,eAAgB,SAAQ,IAAA,yBAAY,EAAC,kBAAkB,CAAC;CAAG;AAAxE,0CAAwE"}
